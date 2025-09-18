@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WhatsApp Number Saver - No Save Chat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f2f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 30px 24px 20px 24px;
+      border-radius: 12px;
+      box-shadow: 0 0 14px #dadce0;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #c9c9c9;
+      font-size: 1rem;
+      width: 90%;
+    }
+    button {
+      background: #25d366;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #128c7e;
+    }
+    .note {
+      font-size: 0.96rem;
+      color: #8c8c8c;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>WhatsApp No Number Saver</h2>
+    <form id="waForm">
+      <input type="text" id="number" placeholder="Enter phone number (with country code)" required autocomplete="off">
+      <button type="submit">Open in WhatsApp</button>
+    </form>
+    <div class="note">Example: India ke liye <b>91XXXXXXXXXX</b> likho, bina plus (+), dash (-) or space ke.</div>
+  </div>
+  <script>
+    document.getElementById('waForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var number = document.getElementById('number').value.trim();
+      number = number.replace(/[^\d]/g, ''); // Remove non-digits
+      if(number.length < 8) {
+        alert('Valid mobile number daalo!');
+        return;
+      }
+      var waurl = `https://wa.me/${number}`;
+      window.open(waurl, '_blank');
+    });
+  </script>
+</body>
+</html>
+<footer style="margin-top:24px; text-align:center; font-size:0.95rem; color:#818181;">
+  Powered by M Qasim's Divisor Studio
+</footer>
